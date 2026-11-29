@@ -43,6 +43,13 @@
       border-color: #b2ecf7;
     }
     #hero .hero-about-link:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+      .follow-author { padding: 72px 0; background: #f5f7f8; text-align: center; }
+    .follow-author .section-title { text-align: center; }
+    .follow-intro { color: #53616a; margin: 8px 0 26px; }
+    .follow-platforms { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .follow-platform { display: inline-flex; align-items: center; gap: 9px; padding: 12px 17px; border: 1px solid #d9e1e4; border-radius: 5px; background: #fff; color: #33434c; font-weight: 600; }
+    .follow-platform i { font-size: 20px; line-height: 1; }
+    .follow-note { color: #68767d; font-size: 14px; margin: 20px 0 0; }
   </style>
 </head>
 
@@ -181,7 +188,7 @@
     <!-- End Book Boxes Section -->
 
     <!--Revies-->
-    <section id="reviews" class="testimonials">
+    <section id="reviews" class="testimonials" hidden style="display: none;">
       <div class="container" data-aos="zoom-in">
         <div class="section-title">
           </div>
@@ -262,6 +269,26 @@
       </div>
     </section><!-- End Testimonials Section -->
 
+
+    <!-- Social profiles will be linked once the author's account URLs are available. -->
+    <section id="follow" class="follow-author">
+      <div class="container">
+        <div class="section-title">
+          <h2>Follow</h2>
+          <p>Follow the author</p>
+        </div>
+        <p class="follow-intro">Stay connected with Marcos Aurélio Barros.</p>
+        <div class="follow-platforms" aria-label="Social media platforms">
+          <span class="follow-platform"><i class="bi bi-instagram" aria-hidden="true"></i> Instagram</span>
+          <span class="follow-platform"><i class="bi bi-facebook" aria-hidden="true"></i> Facebook</span>
+          <span class="follow-platform"><i class="bi bi-twitter-x" aria-hidden="true"></i> X</span>
+          <span class="follow-platform"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube</span>
+          <span class="follow-platform"><i class="bi bi-tiktok" aria-hidden="true"></i> TikTok</span>
+          <span class="follow-platform"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</span>
+        </div>
+        <p class="follow-note">Profile links coming soon.</p>
+      </div>
+    </section>
 
     <!-- ======= Contact Section ======= -->
     <section id="contact" class="contact">
