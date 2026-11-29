@@ -286,7 +286,7 @@
           document.getElementById('contact-link').textContent = data.contact;
           document.getElementById('subtitle-link').textContent = data.subtitle;
           document.getElementById('home-link').textContent = data.home;
-          document.getElementById('books-link').textContent = data.books;
+          document.getElementById('books-link').textContent = data.content;
           document.getElementById('books-link2').textContent = data.books;
           document.getElementById('chronicles-link').textContent = data.chronicles;
           document.getElementById('languages-link').textContent = data.languages;
