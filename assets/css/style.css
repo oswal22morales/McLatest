@@ -1697,3 +1697,14 @@ section {
 
     
 }
+
+/* Give the author's name room to wrap on narrow screens. */
+@media (max-width: 767px) {
+  #hero .title-author {
+    max-width: 100%;
+    padding: 0 18px;
+    font-size: clamp(2.4rem, 10vw, 4rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+}
