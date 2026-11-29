@@ -58,6 +58,10 @@
     .language-welcome-options { display: grid; gap: 10px; max-width: 280px; margin: 24px auto 0; }
     .language-welcome-options button { border: 1px solid #dce2e4; border-radius: 5px; background: #fff; color: #34424a; padding: 12px; font-weight: 600; }
     .language-welcome-options button:hover, .language-welcome-options button:focus-visible { background: #34424a; color: #fff; }
+      .work-navigation { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 4px 0 32px; }
+    .work-navigation a { display: inline-block; padding: 10px 23px; border: 1px solid #d8e0e3; border-radius: 4px; color: #34424a; background: #fff; font-weight: 600; transition: color .2s, background-color .2s; }
+    .work-navigation a[aria-current], .work-navigation a:hover, .work-navigation a:focus-visible { color: #fff; background: #34424a; border-color: #34424a; }
+    .work-navigation a:focus-visible { outline: 2px solid #a35b47; outline-offset: 3px; }
   </style>
 </head>
 
@@ -134,6 +138,11 @@
           <h2 id="books-link2">Books</h2>
           <p id="check-link">Check His Work</p>
         </div>
+        <nav class="work-navigation" aria-label="Explore the author's work">
+          <a href="#book-boxes" aria-current="page" data-work-link="books">Books</a>
+          <a href="chronicles.html" data-work-link="chronicles">Chronicles</a>
+          <a href="poems.html" data-work-link="poems">Poems</a>
+        </nav>
         <div class="row">
           <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
             <div class="card">
@@ -442,6 +451,8 @@
         }[language];
         const about = document.querySelector('.hero-about-link');
         if (about) { about.firstChild.textContent = labels[0] + ' '; }
+        const workLabels = { en: ['Books', 'Chronicles', 'Poems'], es: ['Libros', 'Crónicas', 'Poemas'], por: ['Livros', 'Crônicas', 'Poemas'] }[language];
+        document.querySelectorAll('[data-work-link]').forEach(function (link, index) { link.textContent = workLabels[index]; });
         const selectors = ['.follow-author .section-title h2', '.follow-author .section-title p', '.follow-intro', '.follow-note'];
         selectors.forEach(function (selector, i) { const element = document.querySelector(selector); if (element) element.textContent = labels[i + 1]; });
       }
