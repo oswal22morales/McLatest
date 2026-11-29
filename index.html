@@ -50,10 +50,35 @@
     .follow-platform { display: inline-flex; align-items: center; gap: 9px; padding: 12px 17px; border: 1px solid #d9e1e4; border-radius: 5px; background: #fff; color: #33434c; font-weight: 600; }
     .follow-platform i { font-size: 20px; line-height: 1; }
     .follow-note { color: #68767d; font-size: 14px; margin: 20px 0 0; }
+      .language-welcome { border: 0; border-radius: 12px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+    .language-welcome .modal-body { padding: 42px 30px; }
+    .language-welcome-eyebrow { color: #a35b47; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 700; }
+    .language-welcome h2 { color: #34424a; font-size: 24px; margin: 12px 0; }
+    .language-welcome p { color: #64727a; }
+    .language-welcome-options { display: grid; gap: 10px; max-width: 280px; margin: 24px auto 0; }
+    .language-welcome-options button { border: 1px solid #dce2e4; border-radius: 5px; background: #fff; color: #34424a; padding: 12px; font-weight: 600; }
+    .language-welcome-options button:hover, .language-welcome-options button:focus-visible { background: #34424a; color: #fff; }
   </style>
 </head>
 
 <body>
+  <div class="modal fade" id="languageWelcome" tabindex="-1" aria-labelledby="languageWelcomeTitle" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content language-welcome">
+        <div class="modal-body">
+          <p class="language-welcome-eyebrow">Marcos Aurélio Barros</p>
+          <h2 id="languageWelcomeTitle">Welcome · Bienvenido · Bem-vindo</h2>
+          <p>Choose your language · Elige tu idioma · Escolha seu idioma</p>
+          <div class="language-welcome-options">
+            <button type="button" data-language="en" lang="en">English</button>
+            <button type="button" data-language="es" lang="es">Español</button>
+            <button type="button" data-language="por" lang="pt">Português</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <!-- ======= Header ======= -->
   <header id="header" class="fixed-top ">
@@ -400,6 +425,41 @@
   <!-- Template Main JS File -->
   <script src="assets/js/main.js"></script>
 
+<script>
+    (function () {
+      const key = 'marcos-site-language';
+      const welcome = document.getElementById('languageWelcome');
+      const supported = ['en', 'es', 'por'];
+      let saved = null;
+      try { saved = localStorage.getItem(key); } catch (error) { /* Choice works for this visit. */ }
+      function remember(language) {
+        try { localStorage.setItem(key, language); } catch (error) { /* Storage may be unavailable. */ }
+        document.documentElement.lang = language === 'por' ? 'pt' : language;
+        const labels = {
+          en: ['About the author', 'Follow', 'Follow the author', 'Stay connected with Marcos Aurélio Barros.', 'Profile links coming soon.'],
+          es: ['Sobre el autor', 'Seguir', 'Sigue al autor', 'Mantente en contacto con Marcos Aurélio Barros.', 'Enlaces a perfiles próximamente.'],
+          por: ['Sobre o autor', 'Seguir', 'Siga o autor', 'Fique conectado com Marcos Aurélio Barros.', 'Links dos perfis em breve.']
+        }[language];
+        const about = document.querySelector('.hero-about-link');
+        if (about) { about.firstChild.textContent = labels[0] + ' '; }
+        const selectors = ['.follow-author .section-title h2', '.follow-author .section-title p', '.follow-intro', '.follow-note'];
+        selectors.forEach(function (selector, i) { const element = document.querySelector(selector); if (element) element.textContent = labels[i + 1]; });
+      }
+      document.querySelectorAll('#language-menu li').forEach(function (item) {
+        item.addEventListener('click', function (event) { event.preventDefault(); remember(item.id); });
+      });
+      const dialog = new bootstrap.Modal(welcome);
+      document.querySelectorAll('[data-language]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          const choice = button.dataset.language;
+          document.getElementById(choice).click();
+          dialog.hide();
+        });
+      });
+      if (supported.includes(saved)) { document.getElementById(saved).click(); }
+      else { dialog.show(); }
+    })();
+  </script>
 </body>
 
 </html>
