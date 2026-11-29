@@ -139,7 +139,7 @@
           <h2 id="books-link2" hidden>Books</h2>
           <p id="check-link">Check His Work</p>
           <nav class="work-navigation" aria-label="Explore the author's work">
-            <a href="#book-boxes" aria-current="page" data-work-link="books">Books</a>
+            <a href="#book-boxes" aria-current="page" data-work-link="books">Content</a>
             <a href="chronicles.html" data-work-link="chronicles">Chronicles</a>
             <a href="poems.html" data-work-link="poems">Poems</a>
           </nav>
@@ -453,7 +453,7 @@
         }[language];
         const about = document.querySelector('.hero-about-link');
         if (about) { about.firstChild.textContent = labels[0] + ' '; }
-        const workLabels = { en: ['Books', 'Chronicles', 'Poems'], es: ['Libros', 'Crónicas', 'Poemas'], por: ['Livros', 'Crônicas', 'Poemas'] }[language];
+        const workLabels = { en: ['Content', 'Chronicles', 'Poems'], es: ['Contenido', 'Crónicas', 'Poemas'], por: ['Conteúdo', 'Crônicas', 'Poemas'] }[language];
         document.querySelectorAll('[data-work-link]').forEach(function (link, index) { link.textContent = workLabels[index]; });
         const selectors = ['.follow-author .section-title h2', '.follow-author .section-title p', '.follow-intro', '.follow-note'];
         selectors.forEach(function (selector, i) { const element = document.querySelector(selector); if (element) element.textContent = labels[i + 1]; });
