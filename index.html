@@ -63,6 +63,17 @@
     .work-navigation a[aria-current] { color: #263d4d; border-bottom-color: #ff8664; }
     .work-navigation a:hover, .work-navigation a:focus-visible { color: #263d4d; }
     .work-navigation a:focus-visible { outline: 2px solid #ff8664; outline-offset: 4px; }
+      .book-slider-controls { display: flex; justify-content: flex-end; gap: 10px; margin: 0 0 18px; }
+    .book-slider-controls button { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #9baeb6; border-radius: 50%; background: rgba(255,255,255,.84); color: #263d4d; font-size: 20px; }
+    .book-slider-controls button:hover:not(:disabled), .book-slider-controls button:focus-visible { background: #263d4d; color: white; }
+    .book-slider-controls button:disabled { opacity: .4; cursor: default; }
+    .book-slider { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 3px 2px 20px; scrollbar-width: thin; }
+    .book-slider:focus-visible { outline: 2px solid #263d4d; outline-offset: 4px; }
+    .book-slide { flex: 0 0 calc((100% - 48px) / 3); min-width: 0; scroll-snap-align: start; }
+    .about-boxes .book-slide .card { width: 100%; margin-bottom: 10px; }
+    @media (max-width: 991px) { .book-slide { flex-basis: calc((100% - 24px) / 2); } }
+    @media (max-width: 575px) { .book-slide { flex-basis: 88%; } }
+    @media (prefers-reduced-motion: reduce) { .book-slider { scroll-behavior: auto; } }
   </style>
 </head>
 
@@ -145,8 +156,12 @@
           </nav>
 
         </div>
-        <div class="row">
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+        <div class="book-slider-controls" aria-label="Book navigation">
+          <button type="button" id="books-prev" aria-label="Previous books" aria-controls="books-slider"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+          <button type="button" id="books-next" aria-label="Next books" aria-controls="books-slider"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+        </div>
+        <div class="book-slider" id="books-slider" tabindex="0" aria-label="Books">
+          <div class="book-slide d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
             <div class="card">
               <img src="assets/img/book1.jfif" class="card-img-top" alt="...">
               <div class="card-body">
@@ -158,7 +173,7 @@
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
+          <div class="book-slide d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
             <div class="card">
               <img src="assets/img/book2.jfif" class="card-img-top" alt="...">
               <div class="card-body">
@@ -169,7 +184,7 @@
               </div>
             </div>
           </div>
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="300">
+          <div class="book-slide d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="300">
             <div class="card">
               <img src="assets/img/book3.jfif" class="card-img-top" alt="...">
               <div class="card-body">
@@ -180,10 +195,7 @@
               </div>
             </div>
           </div>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+<div class="book-slide d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
             <div class="card">
               <img src="assets/img/book4.jpg" class="card-img-top" alt="...">
               <div class="card-body">
@@ -195,7 +207,7 @@
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
+          <div class="book-slide d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
             <div class="card">
               <img src="assets/img/book5.jpg" class="card-img-top" alt="...">
               <div class="card-body">
@@ -206,7 +218,7 @@
               </div>
             </div>
           </div>
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="300">
+          <div class="book-slide d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="300">
             <div class="card">
               <img src="assets/img/book6.jpg" class="card-img-top" alt="...">
               <div class="card-body">
@@ -471,6 +483,29 @@
       });
       if (supported.includes(saved)) { document.getElementById(saved).click(); }
       else { dialog.show(); }
+    })();
+  </script>
+<script>
+    (function () {
+      const track = document.getElementById('books-slider');
+      const previous = document.getElementById('books-prev');
+      const next = document.getElementById('books-next');
+      const slides = Array.from(track.querySelectorAll('.book-slide'));
+      function update() {
+        previous.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
+      }
+      function move(direction) {
+        const positions = slides.map(function (slide) { return slide.offsetLeft - slides[0].offsetLeft; });
+        const current = track.scrollLeft;
+        const target = direction > 0 ? positions.find(function (position) { return position > current + 5; }) : positions.slice().reverse().find(function (position) { return position < current - 5; });
+        track.scrollTo({ left: target === undefined ? (direction > 0 ? track.scrollWidth : 0) : target, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+      previous.addEventListener('click', function () { move(-1); });
+      next.addEventListener('click', function () { move(1); });
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
     })();
   </script>
 </body>
