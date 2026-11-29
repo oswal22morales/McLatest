@@ -82,3 +82,9 @@ body[data-archive="poems"] .archive-story h3 { color: #294752; }
 body[data-archive="poems"] .archive-story time,
 body[data-archive="poems"] .archive-story .fst-italic { color: #695d4d; }
 body[data-archive="poems"] .archive-story p { color: #344a4b; }
+
+/* Keep the section heading compact, particularly on phones. */
+body[data-archive="poems"] .poetry-intro { padding: 48px 0 44px; }
+body[data-archive="poems"] .poetry-intro h1 { font-size: clamp(2.5rem, 4vw, 3.5rem); margin-bottom: 12px; }
+body[data-archive="poems"] .poetry-eyebrow { margin-bottom: 15px; }
+@media (max-width: 767px) { body[data-archive="poems"] .poetry-intro { padding: 38px 0; } }
