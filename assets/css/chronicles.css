@@ -1,0 +1,38 @@
+/* An editorial journal for the Chronicles section. */
+body[data-archive="chronicles"] { background: #efe5d7; color: #49382e; }
+body[data-archive="chronicles"] #main { padding-top: 70px; }
+body[data-archive="chronicles"] .chronicle-intro { background: #743e38; color: #fff4e3; padding: 36px 0; position: relative; overflow: hidden; }
+body[data-archive="chronicles"] .chronicle-intro::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(120deg, transparent 0 70px, rgba(255,255,255,.018) 71px 72px); }
+body[data-archive="chronicles"] .chronicle-intro-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative; z-index: 1; }
+body[data-archive="chronicles"] .chronicle-eyebrow, body[data-archive="chronicles"] .chronicle-archive-kicker { font: 700 11px/1.4 "Open Sans", sans-serif; letter-spacing: .18em; color: #f4d6aa; margin: 0 0 10px; }
+body[data-archive="chronicles"] .chronicle-intro h1 { font: 600 clamp(1.9rem, 2.5vw, 2.35rem)/1.15 "Raleway", sans-serif; margin: 0 0 9px; color: #fff5e7; }
+body[data-archive="chronicles"] .chronicle-subtitle { font: 16px/1.5 Georgia, serif; color: #f1dfca; margin: 0; }
+body[data-archive="chronicles"] .chronicle-emblem { border: 1px solid rgba(255,236,204,.45); border-radius: 50%; width: 110px; height: 110px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f4dfc3; transform: rotate(8deg); }
+body[data-archive="chronicles"] .chronicle-emblem span { font-size: 8px; letter-spacing: .16em; }
+body[data-archive="chronicles"] .chronicle-emblem strong { font: italic 23px Georgia, serif; padding: 3px 0; }
+body[data-archive="chronicles"] .archive-section { padding: 54px 0 85px; background: #efe5d7; }
+body[data-archive="chronicles"] .archive-layout { grid-template-columns: 260px minmax(0,1fr); gap: 36px; align-items: start; }
+body[data-archive="chronicles"] .archive-menu { background: #e2d1bd; border: 1px solid #d5bea6; padding: 25px 20px; }
+body[data-archive="chronicles"] .chronicle-archive-kicker { color: #925b46; margin: 0 0 10px; }
+body[data-archive="chronicles"] .archive-menu h2 { color: #543b30; font: 600 23px/1.2 "Raleway", sans-serif; letter-spacing: 0; text-transform: none; margin: 0 0 7px; }
+body[data-archive="chronicles"] .chronicle-archive-hint { color: #6c594c; font-size: 13px; margin: 0 0 18px; }
+body[data-archive="chronicles"] .archive-menu button { border: 0; border-bottom: 1px solid #c9ad93; padding: 14px 12px; color: #49382e; font-weight: 600; }
+body[data-archive="chronicles"] .archive-menu button[aria-current="true"] { background: #743e38; color: #fff7eb; }
+body[data-archive="chronicles"] .archive-menu button:hover:not([aria-current="true"]) { background: rgba(116,62,56,.09); }
+body[data-archive="chronicles"] .archive-menu button small { color: #705b4d; font-weight: 400; }
+body[data-archive="chronicles"] .archive-menu button[aria-current="true"] small { color: #f1ddc7; }
+body[data-archive="chronicles"] .archive-menu button:focus-visible { outline: 2px solid #743e38; outline-offset: 2px; }
+body[data-archive="chronicles"] .archive-story { background: #f9f0e1; border: 1px solid #d8c5ac; border-top: 4px solid #b57958; box-shadow: 0 12px 32px rgba(83, 56, 41, .08); padding: clamp(30px, 5vw, 62px); min-height: 420px; }
+body[data-archive="chronicles"] .archive-story h2, body[data-archive="chronicles"] .archive-story h3 { color: #53382c; font: 600 clamp(1.65rem, 2.5vw, 2.3rem)/1.2 "Raleway", sans-serif; margin: 0 0 12px; }
+body[data-archive="chronicles"] .archive-story time, body[data-archive="chronicles"] .archive-story .fst-italic { display: block; color: #86624c; font: 12px/1.5 "Open Sans", sans-serif; margin: 0 0 28px; }
+body[data-archive="chronicles"] .archive-story p { color: #493e35; max-width: 68ch; font: 17px/1.85 Georgia, serif; margin-bottom: 1.5em; }
+body[data-archive="chronicles"] .archive-story.is-legacy p:not(.fst-italic) { white-space: normal; }
+@media(max-width:767px) {
+  body[data-archive="chronicles"] .chronicle-intro { padding: 30px 0; }
+  body[data-archive="chronicles"] .chronicle-emblem { width: 76px; height: 76px; }
+  body[data-archive="chronicles"] .chronicle-emblem strong { font-size: 17px; }
+  body[data-archive="chronicles"] .chronicle-emblem span { font-size: 7px; }
+  body[data-archive="chronicles"] .archive-section { padding: 30px 0 60px; }
+  body[data-archive="chronicles"] .archive-layout { grid-template-columns: 1fr; gap: 22px; }
+  body[data-archive="chronicles"] .archive-story { padding: 30px 24px; min-height: 300px; }
+}
