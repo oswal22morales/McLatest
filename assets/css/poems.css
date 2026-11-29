@@ -32,3 +32,53 @@ body[data-archive="poems"] .archive-story.is-legacy p:not(.fst-italic) { white-s
   body[data-archive="poems"] .archive-story { padding: 32px 25px; min-height: 300px; }
   body[data-archive="poems"] .archive-story p { font-size: 17px; }
 }
+
+/* A deeper, atmospheric palette for the poetry collection. */
+body[data-archive="poems"] {
+  background: #203e48;
+  color: #eef0e7;
+}
+body[data-archive="poems"] .poetry-intro {
+  background: radial-gradient(ellipse at 83% 22%, rgba(194, 160, 111, .24), transparent 32%),
+    linear-gradient(120deg, #183441 0%, #274b54 65%, #385e60 100%);
+  border-bottom: 1px solid rgba(230, 210, 171, .22);
+}
+body[data-archive="poems"] .poetry-intro::after {
+  border-color: rgba(231, 211, 171, .4);
+  box-shadow: 0 0 0 34px rgba(231, 211, 171, .04), 0 0 0 72px rgba(231, 211, 171, .035);
+}
+body[data-archive="poems"] .poetry-eyebrow { color: #e5d0a7; }
+body[data-archive="poems"] .poetry-eyebrow span { background: #c8ac7a; }
+body[data-archive="poems"] .poetry-intro h1 { color: #f9f0de; }
+body[data-archive="poems"] .poetry-intro h1 span { color: #e0a582; }
+body[data-archive="poems"] .poetry-subtitle { color: #d1e1df; }
+body[data-archive="poems"] .archive-section {
+  background: radial-gradient(ellipse at 12% 10%, rgba(142, 180, 167, .18), transparent 38%),
+    linear-gradient(155deg, #25464f, #1b353f 88%);
+}
+body[data-archive="poems"] .archive-kicker { color: #d9c399; }
+body[data-archive="poems"] .archive-menu h2 { color: #f2ead8; }
+body[data-archive="poems"] .archive-hint { color: #c4d5d2; }
+body[data-archive="poems"] .archive-menu button {
+  color: #e5eeea;
+  border-bottom-color: rgba(222, 233, 226, .2);
+}
+body[data-archive="poems"] .archive-menu button[aria-current="true"] {
+  color: #fff8e9;
+  background: rgba(224, 219, 194, .15);
+  border-left-color: #e2bd85;
+}
+body[data-archive="poems"] .archive-menu button:hover { background: rgba(224, 219, 194, .12); }
+body[data-archive="poems"] .archive-menu small { color: #c0d2cd; }
+body[data-archive="poems"] .archive-menu button:focus-visible { outline-color: #f2d6a6; }
+body[data-archive="poems"] .archive-story {
+  background: #e9ddc8;
+  background-image: linear-gradient(130deg, rgba(255, 248, 229, .32), rgba(195, 169, 129, .12));
+  border-color: #cbb99b;
+  box-shadow: 0 22px 55px rgba(6, 23, 29, .26);
+}
+body[data-archive="poems"] .archive-story h2,
+body[data-archive="poems"] .archive-story h3 { color: #294752; }
+body[data-archive="poems"] .archive-story time,
+body[data-archive="poems"] .archive-story .fst-italic { color: #695d4d; }
+body[data-archive="poems"] .archive-story p { color: #344a4b; }
