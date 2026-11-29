@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Chronicle Details</title>
+  <title>About the Author</title>
   <meta content="" name="description">
   <meta content="" name="keywords">
 
@@ -29,9 +29,36 @@
   <link href="assets/css/style.css" rel="stylesheet">
 
 
+<style>
+    .about-page { background: #eee9e0; color: #34414a; }
+    .about-page #main { padding-top: 70px; }
+    .about-page .breadcrumbs { background: linear-gradient(115deg, #273f4b, #496168); padding: 38px 0; }
+    .about-page .breadcrumbs h2 { color: #f6ead9; font: 400 clamp(1.9rem, 3vw, 2.6rem)/1.2 Georgia, serif; margin: 0; }
+    .about-page .portfolio-details { padding: 56px 0 80px; }
+    .about-page #about-author { background: transparent; padding: 0; }
+    .about-page #about-author > .container { padding: 0; }
+    .about-page #about-author .row { gap: 42px 0; justify-content: space-between; }
+    .about-page #about-author .member { background: #f9f4ea; border: 1px solid #d8cbb8; box-shadow: 0 12px 36px rgba(40,53,53,.09); margin: 0; }
+    .about-page #about-author .member .pic { overflow: hidden; }
+    .about-page #about-author .member .pic img { width: 100%; height: auto; }
+    .about-page #about-author .member-info { padding: 22px 24px 26px; }
+    .about-page #about-author .member-info h4 { color: #2b444e; font: 400 23px/1.3 Georgia, serif; }
+    .about-page #about-author .member-info span { color: #846c5a; letter-spacing: .08em; }
+    .about-page #about-author .col-lg-6 { background: #f9f4ea; border: 1px solid #d8cbb8; border-top: 4px solid #a97e65; padding: clamp(25px, 4vw, 50px); box-shadow: 0 12px 36px rgba(40,53,53,.06); }
+    .about-page #about-author h3 { color: #2b444e; font: 400 clamp(1.6rem, 2.6vw, 2rem)/1.25 Georgia, serif; margin: 0 0 20px; }
+    .about-page #about-author p, .about-page #about-author li { color: #4d5b5c; line-height: 1.8; }
+    .about-page #about-author p { margin-bottom: 22px; }
+    .about-page #about-author ul { padding-left: 0; list-style: none; margin: 0 0 26px; }
+    .about-page #about-author li { padding: 0 0 10px 28px; position: relative; }
+    .about-page #about-author li i { position: absolute; left: 0; top: 2px; color: #a5745d; }
+    @media (max-width: 991px) {
+      .about-page .portfolio-details { padding: 36px 0 60px; }
+      .about-page #about-author .col-lg-6 { margin-top: 28px; }
+    }
+  </style>
 </head>
 
-<body>
+<body class="about-page">
 
   <!-- ======= Header ======= -->
   <header id="header" class="fixed-top header-inner-pages">
@@ -43,8 +70,8 @@
 
       <nav id="navbar" class="navbar">
         <ul>
-          <li><a class="nav-link scrollto active" href="index.html">Home</a></li>
-          <li><a class="nav-link scrollto" href="aboutAuthor.html">About</a></li>
+          <li><a class="nav-link scrollto" href="index.html">Home</a></li>
+          <li><a class="nav-link scrollto active" href="aboutAuthor.html">About</a></li>
           <li><a class="nav-link scrollto " href="chronicles.html">Chronicles</a></li>
           <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
         </ul>
@@ -82,7 +109,7 @@
     
                   <div class="col-lg-4 col-md-6">
                     <div class="member" data-aos="fade-up" data-aos-delay="100">
-                      <div class="pic"><img src="assets/img/author.jpg" alt="" class="img-fluid"></div>
+                      <div class="pic"><img src="assets/img/author.jpg" alt="Marcos Aurélio Barros" class="img-fluid"></div>
                       <div class="member-info">
                         <h4>Marcos Aurélio Barros</h4>
                         <span>Author</span>
