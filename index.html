@@ -28,6 +28,22 @@
   <!-- Template Main CSS File -->
   <link href="assets/css/style.css" rel="stylesheet">
 
+<style>
+    #hero .hero-about-link {
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: -26px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .75);
+      transition: color .2s, border-color .2s;
+    }
+    #hero .hero-about-link:hover, #hero .hero-about-link:focus-visible {
+      color: #b2ecf7;
+      border-color: #b2ecf7;
+    }
+    #hero .hero-about-link:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+  </style>
 </head>
 
 <body>
@@ -69,9 +85,7 @@
     <div class="hero-container" data-aos="fade-up" data-aos-delay="150">
       <p class="title-author">Marcos Aurélio Barros</p>
       <h2 id="subtitle-link">author | creator</h2>
-      <div class="d-flex">
-        <!--<a href="#about-author" class="btn-get-started scrollto">Meet Him</a>-->
-      </div>
+      <a class="hero-about-link" href="aboutAuthor.html">About the author <span aria-hidden="true">→</span></a>
     </div>
   </section><!-- End Hero -->
 
