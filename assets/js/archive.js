@@ -18,6 +18,7 @@
       list.querySelectorAll('button').forEach(function (button) { button.removeAttribute('aria-current'); });
       selected.setAttribute('aria-current', 'true');
       article.replaceChildren();
+      article.classList.toggle('is-legacy', Boolean(entry.legacyHtml));
       if (entry.legacyHtml) {
         // Existing project content, preserved as authored in the original pages.
         article.innerHTML = entry.legacyHtml;
