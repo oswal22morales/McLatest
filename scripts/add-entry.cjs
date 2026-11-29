@@ -1,0 +1,10 @@
+const fs = require('node:fs');
+const { ENTRY_SECTION: section, ENTRY_TITLE: title, ENTRY_DATE: date, ENTRY_TEXT: text } = process.env;
+if (!['poems', 'chronicles'].includes(section)) throw new Error('Choose poems or chronicles.');
+if (!title?.trim() || !text?.trim()) throw new Error('A title and text are required.');
+if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || Number.isNaN(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) throw new Error('Use a valid date in YYYY-MM-DD format.');
+const filename = `content/${section}.json`;
+const data = JSON.parse(fs.readFileSync(filename, 'utf8').replace(/^\uFEFF/, ''));
+if (!Array.isArray(data.entries)) throw new Error('Archive entries are missing.');
+data.entries.push({title: title.trim(), date, body: text.trim()});
+fs.writeFileSync(filename, JSON.stringify(data, null, 2) + '\n');

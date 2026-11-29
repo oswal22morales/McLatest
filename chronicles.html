@@ -25,19 +25,20 @@
   <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
+  <link href="assets/css/archive.css" rel="stylesheet">
   <!-- Template Main CSS File -->
   <link href="assets/css/style.css" rel="stylesheet">
 
 
 </head>
 
-<body>
+<body data-archive="chronicles">
 
   <!-- ======= Header ======= -->
   <header id="header" class="fixed-top header-inner-pages">
     <div class="container d-flex align-items-center justify-content-between">
 
-      <h1 class="logo"><a href="index.html">Marcos Aurélio Barros</a></h1>
+      <h1 class="logo"><a href="index.html">Marcos Aur�lio Barros</a></h1>
       <!-- Uncomment below if you prefer to use an image logo -->
       <!-- <a href="index.html" class="logo"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
 
@@ -70,47 +71,12 @@
       </div>
     </section><!-- End Breadcrumbs -->
 
-    <!-- ======= Chronicle Details Section ======= -->
-    <section id="portfolio-details" class="portfolio-details">
-      <div class="container">
-
-        <section id="Chronicles" class="team section-bg">
-          <div class="container" data-aos="fade-up">
-    
-            <div class="tab-content">
-              <div class="tab-pane active show" id="tab-1">
-                <div class="row">
-    
-                  <div class="col-lg-4 col-md-6">
-                    <div class="member" data-aos="fade-up" data-aos-delay="100">
-                      <div class="pic"><img src="assets/img/mobchronicles1.jpg" alt="" class="img-fluid"></div>
-                     
-                    </div>
-                  </div>
-    
-                  <div id="blogContainer" class="col-lg-6 col-md-8">
-                    
-                  </div>
-                </div>
-              </div>
-            </div>
-    
-          </div>
-        </section><!-- End About Author Section -->
-
+    <section class="portfolio-details archive-section" id="Chronicles">
+      <div class="container archive-layout">
+        <nav class="archive-menu" aria-label="Chronicles archive"><h2>Chronicles archive</h2><div id="archive-list">Loading entries.</div></nav>
+        <article class="archive-story" id="archive-story" aria-live="polite"><p>Loading entries.</p></article>
       </div>
-      <div class="container mt-4">
-        <button id="resetBtn" class=""><i class="bi bi-arrow-left-short">Latest</i></button>
-        
-      </div>
-    </section><!-- End Chronicle Details Section -->
-
-    <div class="container mt-4"><button id="loadMoreBtn" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-right-short"></i></button></div>
-
-   
-
-    
-    
+    </section>
   </main><!-- End #main -->
 
   <!-- ======= Footer ======= -->
@@ -153,7 +119,7 @@
 
     <div class="container">
       <div class="copyright">
-        &copy; Copyright <strong><span>Marcos Aurélio Barros</span></strong>. All Rights Reserved
+        &copy; Copyright <strong><span>Marcos Aur�lio Barros</span></strong>. All Rights Reserved
       </div>
     </div>
   </footer><!-- End Footer -->
@@ -163,173 +129,7 @@
   
 
 
-  <script>
-    
-
-  document.addEventListener('DOMContentLoaded', function() {
-    const blogContainer = document.getElementById('blogContainer');
-    const loadMoreBtn = document.getElementById('loadMoreBtn');
-    const resetBtn = document.getElementById('resetBtn');
-
-    const blogPosts = [
-      {
-        content: `<h3>Once Upon A Time...</h3>
-                    <p class="fst-italic" style="align:right">16/08/2023</p>
-                    <p>
-                      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
-                      magna aliqua.
-                    </p>
-                
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>
-    
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>
-    
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>
-
-
-                    <h3>Neque exercitationem debitis soluta quos debitis quo mollitia officia est</h3>
-                  
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>
-
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>`
-      },
-      {
-          content: `<h3>At the docks...</h3>
-                    <p class="fst-italic" style="align:right">12/07/2023</p>
-                    <p>
-                      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
-                      magna aliqua.
-                    </p>
-                
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>
-    
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>
-
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>`
-      },
-
-      {
-          content: `<h3>From the roof on a sunny day..</h3>
-                    <p class="fst-italic" style="align:right">09/06/2023</p>
-                    <p>
-                      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
-                      magna aliqua.
-                    </p>
-                
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>
-    
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>
-
-                    <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                      culpa qui officia deserunt mollit anim id est laborum
-                    </p>`
-                    
-      },
-      // Add more blog posts as needed
-    ];
-
-    let currentPostIndex = 0;
-
-    const loadPost = () => {
-      const post = blogPosts[currentPostIndex];
-
-      if (post) {
-        // Clear the container and display the current post
-        blogContainer.innerHTML = '';
-        const postElement = document.createElement('div');
-        postElement.className = 'mb-3';
-        postElement.innerHTML = post.content;
-        blogContainer.appendChild(postElement);
-
-        currentPostIndex++;
-        updateLoadMoreButton();
-      }
-    };
-
-    const resetPosts = () => {
-        currentPostIndex = 0;
-        loadPost();
-      };
-
-    const updateLoadMoreButton = () => {
-      loadMoreBtn.style.display = currentPostIndex < blogPosts.length ? 'block' : 'none';
-    };
-
-    loadMoreBtn.addEventListener('click', loadPost);
-    resetBtn.addEventListener('click', resetPosts);
-
-    // Initial load
-    loadPost();
-    });
-  </script>
-  
+  <script src="assets/js/archive.js" defer></script>
   <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
   

@@ -1,0 +1,59 @@
+name: Publish a poem or chronicle
+on:
+  workflow_dispatch:
+    inputs:
+      section:
+        description: Section
+        type: choice
+        options: [chronicles, poems]
+        required: true
+      title:
+        description: Title
+        required: true
+        type: string
+      date:
+        description: Publication date (YYYY-MM-DD)
+        required: true
+        type: string
+      text:
+        description: Story or poem text
+        required: true
+        type: string
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-publishing
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Add entry
+        env:
+          ENTRY_SECTION: ${{ inputs.section }}
+          ENTRY_TITLE: ${{ inputs.title }}
+          ENTRY_DATE: ${{ inputs.date }}
+          ENTRY_TEXT: ${{ inputs.text }}
+        run: node scripts/add-entry.cjs
+      - name: Save entry to repository
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add content/poems.json content/chronicles.json
+          git commit -m 'Add archive entry'
+          git push origin HEAD:main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy website
+        id: deploy
+        uses: actions/deploy-pages@v4
