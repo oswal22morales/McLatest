@@ -70,10 +70,17 @@
 
       <nav id="navbar" class="navbar">
         <ul>
-          <li><a class="nav-link scrollto" href="index.html">Home</a></li>
-          <li><a class="nav-link scrollto active" href="aboutAuthor.html">About</a></li>
-          <li><a class="nav-link scrollto " href="chronicles.html">Chronicles</a></li>
-          <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
+          <li><a class="nav-link scrollto" href="index.html" id="about-nav-home">Home</a></li>
+          <li><a class="nav-link scrollto active" href="aboutAuthor.html" id="about-nav-about">About</a></li>
+          <li><a class="nav-link scrollto" href="chronicles.html" id="about-nav-chronicles">Chronicles</a></li>
+          <li><a class="nav-link scrollto" href="index.html#contact" id="about-nav-contact">Contact</a></li>
+          <li class="dropdown"><a href="#" id="about-languages-toggle"><span id="about-nav-languages">Languages</span> <i class="bi bi-chevron-down" aria-hidden="true"></i></a>
+            <ul aria-label="Languages">
+              <li><a href="#" data-about-language="en" lang="en">English</a></li>
+              <li><a href="#" data-about-language="por" lang="pt">Português</a></li>
+              <li><a href="#" data-about-language="es" lang="es">Español</a></li>
+            </ul>
+          </li>
         </ul>
         <i class="bi bi-list mobile-nav-toggle"></i>
       </nav><!-- .navbar -->
@@ -224,8 +231,27 @@
         text.lang = htmlLanguage;
         document.getElementById('bio-title').lang = htmlLanguage;
         document.documentElement.lang = htmlLanguage;
+        const navLabels = {
+          en: ['Home', 'About', 'Chronicles', 'Contact', 'Languages', 'About the Author', 'Author'],
+          es: ['Inicio', 'Sobre', 'Crónicas', 'Contacto', 'Idiomas', 'Sobre el autor', 'Autor'],
+          por: ['Início', 'Sobre', 'Crônicas', 'Contato', 'Idiomas', 'Sobre o autor', 'Autor']
+        }[language] || ['Home', 'About', 'Chronicles', 'Contact', 'Languages', 'About the Author', 'Author'];
+        ['about-nav-home', 'about-nav-about', 'about-nav-chronicles', 'about-nav-contact', 'about-nav-languages'].forEach(function (id, index) {
+          document.getElementById(id).textContent = navLabels[index];
+        });
+        document.querySelector('.breadcrumbs h2').textContent = navLabels[5];
+        document.querySelector('#about-author .member-info span').textContent = navLabels[6];
         try { localStorage.setItem(key, language); } catch (error) { /* The current selection remains usable. */ }
       }
+      document.getElementById('about-languages-toggle').addEventListener('click', function (event) { event.preventDefault(); });
+      document.querySelectorAll('[data-about-language]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          setLanguage(link.dataset.aboutLanguage);
+          const menu = link.closest('ul');
+          if (menu) menu.classList.remove('dropdown-active');
+        });
+      });
       let saved = 'en';
       try { saved = localStorage.getItem(key) || 'en'; } catch (error) { /* Default to English. */ }
       if (!translations[saved]) saved = 'en';
