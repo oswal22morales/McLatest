@@ -31,7 +31,7 @@
     const ids = ['reading-nav-home','reading-nav-about','reading-nav-chronicles','reading-nav-poems','reading-nav-contact','reading-nav-languages'];
     ids.forEach(function(id, index) { document.getElementById(id).textContent = chosen.nav[index]; });
     document.documentElement.lang = language === 'por' ? 'pt' : language;
-    document.title = section === 'poems' ? chosen.poems[2] : chosen.chronicles[1];
+    document.title = (section === 'poems' ? chosen.poems[2] : chosen.chronicles[1]) + ' | Marcos Aurélio Barros';
     if (section === 'poems') {
       const eyebrow = document.querySelector('.poetry-eyebrow');
       eyebrow.firstChild.nodeValue = chosen.poems[0] + ' ';
