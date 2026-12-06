@@ -1,0 +1,64 @@
+name: Remove a poem or chronicle
+on:
+  workflow_dispatch:
+    inputs:
+      section:
+        description: Section
+        type: choice
+        options: [chronicles, poems]
+        required: true
+      title:
+        description: Exact title (including capitalization and punctuation)
+        type: string
+        required: true
+      date:
+        description: Entry date (YYYY-MM-DD)
+        type: string
+        required: true
+      confirmation:
+        description: Type REMOVE to confirm
+        type: string
+        required: true
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-publishing
+  cancel-in-progress: false
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Remove matching entry
+        env:
+          ENTRY_SECTION: ${{ inputs.section }}
+          ENTRY_TITLE: ${{ inputs.title }}
+          ENTRY_DATE: ${{ inputs.date }}
+          CONFIRM_REMOVAL: ${{ inputs.confirmation }}
+        run: node scripts/remove-entry.cjs
+      - name: Save change to repository
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add content/poems.json content/chronicles.json
+          git commit -m 'Remove archive entry'
+          git push origin HEAD:main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+          name: github-pages-${{ github.run_attempt }}
+      - name: Allow artifact to become available
+        run: sleep 10
+      - name: Deploy website
+        id: deploy
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
