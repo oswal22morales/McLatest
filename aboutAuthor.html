@@ -55,10 +55,6 @@
       .about-page .portfolio-details { padding: 36px 0 60px; }
       .about-page #about-author .col-lg-6 { margin-top: 28px; }
     }
-      .about-page .bio-language { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
-    .about-page .bio-language button { border: 1px solid #cbbcab; border-radius: 3px; background: transparent; color: #40545a; padding: 7px 12px; font-size: 13px; }
-    .about-page .bio-language button[aria-pressed="true"] { background: #304a53; color: #fff; border-color: #304a53; }
-    .about-page .bio-language button:focus-visible { outline: 2px solid #a5745d; outline-offset: 3px; }
   </style>
 </head>
 
@@ -127,11 +123,6 @@
                   </div>
     
                   <div class="col-lg-6 col-md-8">
-                    <div class="bio-language" role="group" aria-label="Biography language">
-                      <button type="button" data-bio-language="en" lang="en">English</button>
-                      <button type="button" data-bio-language="es" lang="es">Español</button>
-                      <button type="button" data-bio-language="por" lang="pt">Português</button>
-                    </div>
                     <h3 id="bio-title">Meet the Author</h3>
                     <p id="bio-text" lang="en">Marcos Aurélio Barros is a Brazilian-American writer born in Rio de Janeiro. He discovered a love of reading as a boy, surrounded by books and the Sunday newspapers he read with his family. Rio's Carnival shaped his imagination, revealing the magic of stories told through its parade themes and allowing him to sail on imaginary caravels or travel through outer space. After moving to the United States, he studied in Los Angeles and San Francisco and settled in San Diego. His passion for writing took root during a trip to Europe, leading him to become a writer of poetic prose marked by the tropical magic that has become essential to his life.</p>
                   </div>
@@ -224,7 +215,6 @@
           text: 'Marcos Aurélio Barros, escritor brasileiro-americano nascido no Rio de Janeiro, descobriu o gosto pela leitura ainda menino, entre livros e os jornais de domingo lidos com a família. O Carnaval carioca marcou sua formação ao revelar a magia das histórias contadas pelos enredos, permitindo-lhe navegar em caravelas imaginárias ou viajar pelo espaço sideral. Depois de mudar-se para os Estados Unidos, estudou em Los Angeles e São Francisco e estabeleceu-se em San Diego. Sua paixão pela escrita consolidou-se durante uma viagem à Europa, tornando-o um escritor de prosa poética, marcada pela magia tropical que se tornou essencial em sua vida.'
         }
       };
-      const buttons = document.querySelectorAll('[data-bio-language]');
       function setLanguage(language) {
         const entry = translations[language] || translations.en;
         const htmlLanguage = language === 'por' ? 'pt' : (language === 'es' ? 'es' : 'en');
@@ -234,13 +224,11 @@
         text.lang = htmlLanguage;
         document.getElementById('bio-title').lang = htmlLanguage;
         document.documentElement.lang = htmlLanguage;
-        buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.bioLanguage === language)); });
         try { localStorage.setItem(key, language); } catch (error) { /* The current selection remains usable. */ }
       }
       let saved = 'en';
       try { saved = localStorage.getItem(key) || 'en'; } catch (error) { /* Default to English. */ }
       if (!translations[saved]) saved = 'en';
-      buttons.forEach(function (button) { button.addEventListener('click', function () { setLanguage(button.dataset.bioLanguage); }); });
       setLanguage(saved);
     })();
   </script>
