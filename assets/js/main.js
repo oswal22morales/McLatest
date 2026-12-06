@@ -267,7 +267,7 @@
   new PureCounter();
 
   const languageMenu = document.getElementById('language-menu');
-  const languageLinks = languageMenu.querySelectorAll('li');
+  const languageLinks = languageMenu ? languageMenu.querySelectorAll('li') : [];
   const inputName = document.getElementById('placeholder-name');
   const inputMail = document.getElementById('placeholder-mail');
   const inputSubject = document.getElementById('placeholder-subject');

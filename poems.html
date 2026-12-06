@@ -31,6 +31,10 @@
   <link href="assets/css/poems.css" rel="stylesheet">
 
 
+<style>
+    .navbar:not(.navbar-mobile) .reading-language.language-open > ul,
+    .navbar:not(.navbar-mobile) .reading-language:focus-within > ul { opacity: 1; top: 100%; visibility: visible; }
+  </style>
 </head>
 
 <body data-archive="poems">
@@ -45,11 +49,19 @@
 
       <nav id="navbar" class="navbar">
         <ul>
-          <li><a class="nav-link scrollto" href="index.html">Home</a></li>
-          <li><a class="nav-link scrollto" href="aboutAuthor.html">About</a></li>
-          <li><a class="nav-link scrollto " href="chronicles.html">Chronicles</a></li>
-          <li><a class="nav-link scrollto active" href="#Poems">Poems</a></li>
-          <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
+          <li><a class="nav-link scrollto" href="index.html" id="reading-nav-home">Home</a></li>
+          <li><a class="nav-link scrollto" href="aboutAuthor.html" id="reading-nav-about">About</a></li>
+          <li><a class="nav-link scrollto" href="chronicles.html" id="reading-nav-chronicles">Chronicles</a></li>
+          <li><a class="nav-link scrollto active" href="#Poems" id="reading-nav-poems">Poems</a></li>
+          <li><a class="nav-link scrollto" href="index.html#contact" id="reading-nav-contact">Contact</a></li>
+          <li class="dropdown reading-language">
+            <a href="#" id="reading-languages-toggle" aria-haspopup="true" aria-expanded="false"><span id="reading-nav-languages">Languages</span> <i class="bi bi-chevron-down" aria-hidden="true"></i></a>
+            <ul aria-label="Languages">
+              <li><a href="#" data-reading-language="en" lang="en">English</a></li>
+              <li><a href="#" data-reading-language="por" lang="pt">Português</a></li>
+              <li><a href="#" data-reading-language="es" lang="es">Español</a></li>
+            </ul>
+          </li>
         </ul>
         <i class="bi bi-list mobile-nav-toggle"></i>
       </nav><!-- .navbar -->
@@ -141,6 +153,7 @@
 
   <!-- Template Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/reading-language.js?v=1"></script>
 
 </body>
 
