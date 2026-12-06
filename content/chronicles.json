@@ -17,27 +17,6 @@
       "date": "2023-06-09",
       "legacyHtml": "<h3>From the roof on a sunny day..</h3>\r\n                    <p class=\"fst-italic\" style=\"align:right\">09/06/2023</p>\r\n                    <p>\r\n                      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore\r\n                      magna aliqua.\r\n                    </p>\r\n                \r\n                    <p>\r\n                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\r\n                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in\r\n                      culpa qui officia deserunt mollit anim id est laborum\r\n                    </p>\r\n    \r\n                    <p>\r\n                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\r\n                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in\r\n                      culpa qui officia deserunt mollit anim id est laborum\r\n                    </p>\r\n                    <p>\r\n                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\r\n                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in\r\n                      culpa qui officia deserunt mollit anim id est laborum\r\n                    </p>\r\n\r\n                    <p>\r\n                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate\r\n                      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in\r\n                      culpa qui officia deserunt mollit anim id est laborum\r\n                    </p>",
       "body": ""
-    },
-    {
-      "id": "8c212829-4757-4b07-b9dc-5bb4023caa43",
-      "originalLanguage": "en",
-      "title": "In the pool",
-      "date": "2026-11-26",
-      "body": "We are in the pool, we are gonna bathe in the pool on a sunny day.   we also like to eat snacks while at it.",
-      "translations": {
-        "en": {
-          "title": "In the pool",
-          "body": "We are in the pool, we are gonna bathe in the pool on a sunny day.   we also like to eat snacks while at it."
-        },
-        "es": {
-          "title": "En la piscina",
-          "body": "Estamos en la piscina, nos gusta bañarnos en cualquier dia caluroso de verano.   Tambien nos gusta comer aperitivos mientras."
-        },
-        "por": {
-          "title": "Na piscina",
-          "body": "Estamos na piscina, gostamos de nadar em qualquer dia quente de verão. Também gostamos de comer petiscos enquanto isso."
-        }
-      }
     }
   ]
 }
