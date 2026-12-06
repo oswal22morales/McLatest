@@ -244,6 +244,14 @@
         extra.textContent = entry.secondParagraph || '';
         extra.lang = htmlLanguage;
         extra.hidden = !entry.secondParagraph;
+        const signatures = {
+          en: '“I write because I breathe better.”',
+          es: '“Escribo porque respiro mejor.”',
+          por: '“Escrevo, porque respiro melhor.”'
+        };
+        const signature = document.querySelector('.bio-signature');
+        signature.textContent = signatures[language] || signatures.en;
+        signature.lang = htmlLanguage;
         document.getElementById('bio-title').lang = htmlLanguage;
         document.documentElement.lang = htmlLanguage;
         const navLabels = {
