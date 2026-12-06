@@ -328,13 +328,13 @@
         <p class="follow-intro">Stay connected with Marcos Aurélio Barros.</p>
         <div class="follow-platforms" aria-label="Social media platforms">
           <span class="follow-platform"><i class="bi bi-instagram" aria-hidden="true"></i> Instagram</span>
-          <span class="follow-platform"><i class="bi bi-facebook" aria-hidden="true"></i> Facebook</span>
+          <a class="follow-platform" href="https://www.facebook.com/profile.php?id=61596909407528" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><i class="bi bi-facebook" aria-hidden="true"></i> Facebook</a>
           <span class="follow-platform"><i class="bi bi-twitter-x" aria-hidden="true"></i> X</span>
           <span class="follow-platform"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube</span>
           <span class="follow-platform"><i class="bi bi-tiktok" aria-hidden="true"></i> TikTok</span>
           <span class="follow-platform"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</span>
         </div>
-        <p class="follow-note">Profile links coming soon.</p>
+        <p class="follow-note">More profile links coming soon.</p>
       </div>
     </section>
 
@@ -407,7 +407,7 @@
             <div class="footer-info">
               <div class="social-links mt-3">
                 <a href="#" class="twitter"><div class = "new-twitter-icon-white"></div></a>
-                <a href="#" class="facebook"><i class="bx bxl-facebook"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61596909407528" class="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><i class="bx bxl-facebook" aria-hidden="true"></i></a>
                 <a href="#" class="instagram"><i class="bx bxl-instagram"></i></a>                               
               </div>
             </div>
@@ -459,9 +459,9 @@
         try { localStorage.setItem(key, language); } catch (error) { /* Storage may be unavailable. */ }
         document.documentElement.lang = language === 'por' ? 'pt' : language;
         const labels = {
-          en: ['About the author', 'Follow', 'Follow the author', 'Stay connected with Marcos Aurélio Barros.', 'Profile links coming soon.'],
-          es: ['Sobre el autor', 'Seguir', 'Sigue al autor', 'Mantente en contacto con Marcos Aurélio Barros.', 'Enlaces a perfiles próximamente.'],
-          por: ['Sobre o autor', 'Seguir', 'Siga o autor', 'Fique conectado com Marcos Aurélio Barros.', 'Links dos perfis em breve.']
+          en: ['About the author', 'Follow', 'Follow the author', 'Stay connected with Marcos Aurélio Barros.', 'More profile links coming soon.'],
+          es: ['Sobre el autor', 'Seguir', 'Sigue al autor', 'Mantente en contacto con Marcos Aurélio Barros.', 'Más enlaces a perfiles próximamente.'],
+          por: ['Sobre o autor', 'Seguir', 'Siga o autor', 'Fique conectado com Marcos Aurélio Barros.', 'Mais links de perfis em breve.']
         }[language];
         const about = document.querySelector('.hero-about-link');
         if (about) { about.firstChild.textContent = labels[0] + ' '; }
