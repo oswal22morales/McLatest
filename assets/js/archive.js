@@ -7,7 +7,7 @@
     const parts = value.slice(0, 10).split('-');
     return parts.length === 3 ? parts[2] + '/' + parts[1] + '/' + parts[0] : value;
   }
-  fetch('content/' + section + '.json').then(function (response) {
+  fetch('content/' + section + '.json', { cache: 'no-store' }).then(function (response) {
     if (!response.ok) throw new Error('Unable to load archive');
     return response.json();
   }).then(function (data) {
