@@ -7,16 +7,37 @@ on:
         type: choice
         options: [chronicles, poems]
         required: true
-      title:
-        description: Title
+      original_language:
+        description: Original language
+        type: choice
+        options: [English, Spanish, Portuguese]
         required: true
-        type: string
       date:
         description: Publication date (YYYY-MM-DD)
         required: true
         type: string
-      text:
-        description: Story or poem text
+      title_en:
+        description: English title
+        required: true
+        type: string
+      text_en:
+        description: English text
+        required: true
+        type: string
+      title_es:
+        description: Spanish title
+        required: true
+        type: string
+      text_es:
+        description: Spanish text
+        required: true
+        type: string
+      title_por:
+        description: Portuguese title
+        required: true
+        type: string
+      text_por:
+        description: Portuguese text
         required: true
         type: string
 permissions:
@@ -39,9 +60,14 @@ jobs:
       - name: Add entry
         env:
           ENTRY_SECTION: ${{ inputs.section }}
-          ENTRY_TITLE: ${{ inputs.title }}
           ENTRY_DATE: ${{ inputs.date }}
-          ENTRY_TEXT: ${{ inputs.text }}
+          ORIGINAL_LANGUAGE: ${{ inputs.original_language }}
+          TITLE_EN: ${{ inputs.title_en }}
+          TEXT_EN: ${{ inputs.text_en }}
+          TITLE_ES: ${{ inputs.title_es }}
+          TEXT_ES: ${{ inputs.text_es }}
+          TITLE_POR: ${{ inputs.title_por }}
+          TEXT_POR: ${{ inputs.text_por }}
         run: node scripts/add-entry.cjs
       - name: Save entry to repository
         run: |
@@ -54,6 +80,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+          name: github-pages-${{ github.run_attempt }}
+      - name: Allow artifact to become available
+        run: sleep 10
       - name: Deploy website
         id: deploy
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

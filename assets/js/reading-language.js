@@ -52,6 +52,7 @@
       document.querySelector('.archive-menu').setAttribute('aria-label', chosen.chronicles[4]);
     }
     try { localStorage.setItem(key, language); } catch (error) { /* Selection remains active for this visit. */ }
+    window.dispatchEvent(new CustomEvent('archive-language-change', { detail: { language: language } }));
   }
   toggle.addEventListener('click', function(event) {
     event.preventDefault();
